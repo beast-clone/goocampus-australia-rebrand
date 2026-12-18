@@ -219,22 +219,24 @@ tailwind.config = {
     .rise-in { animation:none !important; }
     .lift:hover { transform:none; }
   }
+  .tick { position:relative; }
+  .tick-track { display:flex; width:max-content; animation:tick 38s linear infinite; }
+  .tick:hover .tick-track { animation-play-state:paused; }
+  .tick-group { display:flex; flex:none; }
+  .tick-item { display:inline-flex; align-items:center; gap:.75rem; padding-right:2.5rem; white-space:nowrap; }
+  .tick-item b { font-weight:700; }
+  .tick-cta { font-weight:600; text-decoration:underline; text-underline-offset:4px; }
+  .tick-dot { opacity:.7; padding-left:1.75rem; }
+  @keyframes tick { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .tick-track { animation:none; } }
 </style>
 </head>
 <body>
 
-<!-- Sticky banner -->
-<div id="announce" class="relative bg-ink px-6 py-2.5 text-center text-[13px] text-white/90">
-  <span class="inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
-    <span>Book a free consultation — see our full list of services and how the program is structured.</span>
-    <a href="https://goocampus.fillout.com/goocampus-free-consultation" target="_blank" rel="noopener noreferrer"
-       class="font-semibold text-white underline underline-offset-4 hover:text-white/80">Schedule a Free Consultation</a>
-  </span>
-  <button onclick="document.getElementById('announce').remove()" aria-label="Dismiss announcement"
-          class="absolute right-2 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center text-white/60 transition hover:text-white">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
-  </button>
-</div>
+<!-- Announcement (scrolling ticker) -->
+<a id="announce" href="index-v3.html#pricing" class="tick block overflow-hidden bg-accent py-3 text-[15px] font-medium text-white" aria-label="New batch of the Australia AMC MCQ Coaching Program starts February 2027. Enrol now">
+  <span class="tick-track" aria-hidden="true"><span class="tick-group"><span class="tick-item">New batch of the Australia AMC MCQ Coaching Program starts <b>February 2027</b><span class="tick-cta">Enrol now &rarr;</span><span class="tick-dot" aria-hidden="true">&#9733;</span></span><span class="tick-item">New batch of the Australia AMC MCQ Coaching Program starts <b>February 2027</b><span class="tick-cta">Enrol now &rarr;</span><span class="tick-dot" aria-hidden="true">&#9733;</span></span><span class="tick-item">New batch of the Australia AMC MCQ Coaching Program starts <b>February 2027</b><span class="tick-cta">Enrol now &rarr;</span><span class="tick-dot" aria-hidden="true">&#9733;</span></span><span class="tick-item">New batch of the Australia AMC MCQ Coaching Program starts <b>February 2027</b><span class="tick-cta">Enrol now &rarr;</span><span class="tick-dot" aria-hidden="true">&#9733;</span></span></span><span class="tick-group"><span class="tick-item">New batch of the Australia AMC MCQ Coaching Program starts <b>February 2027</b><span class="tick-cta">Enrol now &rarr;</span><span class="tick-dot" aria-hidden="true">&#9733;</span></span><span class="tick-item">New batch of the Australia AMC MCQ Coaching Program starts <b>February 2027</b><span class="tick-cta">Enrol now &rarr;</span><span class="tick-dot" aria-hidden="true">&#9733;</span></span><span class="tick-item">New batch of the Australia AMC MCQ Coaching Program starts <b>February 2027</b><span class="tick-cta">Enrol now &rarr;</span><span class="tick-dot" aria-hidden="true">&#9733;</span></span><span class="tick-item">New batch of the Australia AMC MCQ Coaching Program starts <b>February 2027</b><span class="tick-cta">Enrol now &rarr;</span><span class="tick-dot" aria-hidden="true">&#9733;</span></span></span></span>
+</a>
 
 <!-- Nav -->
 <header id="nav" class="sticky top-0 z-50 border-b border-line bg-paper/85 backdrop-blur-xl">
@@ -273,6 +275,10 @@ tailwind.config = {
 <section id="top" class="relative pt-16 pb-12 lg:pt-24 lg:pb-16">
   <div class="hero-wash" aria-hidden="true"></div>
   <div class="container text-center">
+    <a href="index-v3.html#pricing" class="batch-badge mb-7 inline-flex items-center gap-2.5 rounded-full border border-accent/25 bg-accent/10 px-5 py-2.5 text-[16px] font-semibold text-accent transition hover:bg-accent/15">
+      <span class="relative flex h-2.5 w-2.5"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60"></span><span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-accent"></span></span>
+      New batch starts February 2027
+    </a>
     <h1 id="heroTitle" class="display t-h1 mx-auto max-w-[15ch] text-ink">Become a Doctor in Australia</h1>
     <p data-reveal style="transition-delay:.45s" class="lead mx-auto mt-7 text-center">
       Comprehensive consulting services for your Australia medical pathway.

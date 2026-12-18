@@ -146,16 +146,23 @@ tailwind.config = {
   @media (prefers-reduced-motion: reduce) {
     .js [data-reveal], .js .word { opacity:1 !important; transform:none !important; transition:none !important; }
   }
+  .tick { position:relative; }
+  .tick-track { display:flex; width:max-content; animation:tick 38s linear infinite; }
+  .tick:hover .tick-track { animation-play-state:paused; }
+  .tick-group { display:flex; flex:none; }
+  .tick-item { display:inline-flex; align-items:center; gap:.75rem; padding-right:2.5rem; white-space:nowrap; }
+  .tick-item b { font-weight:700; }
+  .tick-cta { font-weight:600; text-decoration:underline; text-underline-offset:4px; }
+  .tick-dot { opacity:.7; padding-left:1.75rem; }
+  @keyframes tick { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .tick-track { animation:none; } }
 </style>
 </head>
 <body>
 
-<!-- Announcement -->
-<a id="announce" href="#pricing" class="block bg-accent px-6 py-3 text-center text-[15px] font-medium text-white transition hover:bg-[#B3001F]">
-  <span class="inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
-    <span>New batch of the Australia AMC MCQ Coaching Program starts <span class="font-bold">February 2027</span></span>
-    <span class="inline-flex items-center gap-1 font-semibold underline underline-offset-4">Enrol now <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-  </span>
+<!-- Announcement (scrolling ticker) -->
+<a id="announce" href="#pricing" class="tick block overflow-hidden bg-accent py-3 text-[15px] font-medium text-white" aria-label="New batch of the Australia AMC MCQ Coaching Program starts February 2027. Enrol now">
+  <span class="tick-track" aria-hidden="true"><span class="tick-group"><span class="tick-item">New batch of the Australia AMC MCQ Coaching Program starts <b>February 2027</b><span class="tick-cta">Enrol now &rarr;</span><span class="tick-dot" aria-hidden="true">&#9733;</span></span><span class="tick-item">New batch of the Australia AMC MCQ Coaching Program starts <b>February 2027</b><span class="tick-cta">Enrol now &rarr;</span><span class="tick-dot" aria-hidden="true">&#9733;</span></span><span class="tick-item">New batch of the Australia AMC MCQ Coaching Program starts <b>February 2027</b><span class="tick-cta">Enrol now &rarr;</span><span class="tick-dot" aria-hidden="true">&#9733;</span></span><span class="tick-item">New batch of the Australia AMC MCQ Coaching Program starts <b>February 2027</b><span class="tick-cta">Enrol now &rarr;</span><span class="tick-dot" aria-hidden="true">&#9733;</span></span></span><span class="tick-group"><span class="tick-item">New batch of the Australia AMC MCQ Coaching Program starts <b>February 2027</b><span class="tick-cta">Enrol now &rarr;</span><span class="tick-dot" aria-hidden="true">&#9733;</span></span><span class="tick-item">New batch of the Australia AMC MCQ Coaching Program starts <b>February 2027</b><span class="tick-cta">Enrol now &rarr;</span><span class="tick-dot" aria-hidden="true">&#9733;</span></span><span class="tick-item">New batch of the Australia AMC MCQ Coaching Program starts <b>February 2027</b><span class="tick-cta">Enrol now &rarr;</span><span class="tick-dot" aria-hidden="true">&#9733;</span></span><span class="tick-item">New batch of the Australia AMC MCQ Coaching Program starts <b>February 2027</b><span class="tick-cta">Enrol now &rarr;</span><span class="tick-dot" aria-hidden="true">&#9733;</span></span></span></span>
 </a>
 
 <!-- Nav -->
